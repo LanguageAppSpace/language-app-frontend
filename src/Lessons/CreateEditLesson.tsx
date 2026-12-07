@@ -89,6 +89,9 @@ const CreateEditLesson = () => {
       id: lessonId,
       title: data.title,
       description: data.description,
+      isLanguageLesson: data.isLanguageLesson,
+      sourceLanguage: data.sourceLanguage,
+      targetLanguage: data.targetLanguage,
       phrasePairs: newPairs,
       section: data.section ?? null,
     }).unwrap();
@@ -115,12 +118,17 @@ const CreateEditLesson = () => {
         const isTitleChanged = lesson?.title !== data.title;
         const isDescriptionChanged = lesson?.description !== data.description;
         const isSectionChanged = lesson?.section !== data.section;
+        const isLanguageChanged =
+          (lesson?.isLanguageLesson ?? false) !== data.isLanguageLesson ||
+          (lesson?.sourceLanguage ?? "") !== data.sourceLanguage ||
+          (lesson?.targetLanguage ?? "") !== data.targetLanguage;
 
         if (
           newPairs.length > 0 ||
           isTitleChanged ||
           isDescriptionChanged ||
-          isSectionChanged
+          isSectionChanged ||
+          isLanguageChanged
         ) {
           await submitEditLesson(lessonId, data, newPairs);
         }
@@ -203,6 +211,9 @@ const CreateEditLesson = () => {
         initialValues={{
           title: lesson?.title ?? "",
           description: lesson?.description ?? "",
+          isLanguageLesson: lesson?.isLanguageLesson ?? false,
+          sourceLanguage: lesson?.sourceLanguage ?? "",
+          targetLanguage: lesson?.targetLanguage ?? "",
           phrasePairs: lesson?.phrasePairs ?? [
             { phraseOne: "", phraseTwo: "" },
           ],
