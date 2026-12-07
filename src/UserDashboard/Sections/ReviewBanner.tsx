@@ -30,7 +30,9 @@ const StyledReviewBanner = styled(ButtonBase)(({ theme }) => ({
 
 const ReviewBanner = ({ count, onReview }: ReviewBannerProps) => {
   const { t } = useTranslation("lessons");
-  if (count <= 0) return null;
+  if (count <= 0) {
+    return null;
+  }
   const message = t("reviewBanner.message", { count });
 
   return (
