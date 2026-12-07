@@ -1,5 +1,12 @@
 import React from "react";
-import { Grid, IconButton, InputLabel, FormControl } from "@mui/material";
+import {
+  Grid,
+  IconButton,
+  InputLabel,
+  FormControl,
+  FormControlLabel,
+  Switch,
+} from "@mui/material";
 import { Controller, useForm, useFieldArray } from "react-hook-form";
 import { Add as AddIcon, Delete as DeleteIcon } from "@mui/icons-material";
 import {
@@ -23,6 +30,7 @@ import { useGetSectionsQuery } from "@/redux/sections/sectionsApiSlice";
 import CloseIcon from "@mui/icons-material/Close";
 import { useTranslation } from "react-i18next";
 import { FORM_PLACEHOLDERS } from "@/constants/placeholders";
+import { LESSON_LANGUAGES } from "@/constants/languages";
 interface LessonFormProps {
   initialValues: NewLesson;
   onSubmit: (data: NewLesson) => void;
@@ -40,9 +48,10 @@ const LessonForm: React.FC<LessonFormProps> = ({ initialValues, onSubmit }) => {
 
   const dispatch = useDispatch();
 
-  const { control, register, handleSubmit } = useForm<NewLesson>({
+  const { control, register, handleSubmit, watch } = useForm<NewLesson>({
     defaultValues: initialValues,
   });
+  const isLanguageLesson = watch("isLanguageLesson");
 
   const { fields, append, remove } = useFieldArray<
     NewLesson,
@@ -109,6 +118,63 @@ const LessonForm: React.FC<LessonFormProps> = ({ initialValues, onSubmit }) => {
             {...register("description")}
           />
         </Grid>
+        <Grid item>
+          <Controller
+            name="isLanguageLesson"
+            control={control}
+            render={({ field: { value, onChange, ...field } }) => (
+              <FormControlLabel
+                label={t("fields.isLanguageLesson")}
+                control={
+                  <Switch
+                    {...field}
+                    checked={value}
+                    onChange={(_, checked) => onChange(checked)}
+                  />
+                }
+              />
+            )}
+          />
+        </Grid>
+        {isLanguageLesson && (
+          <Grid item sx={{ display: "flex", gap: 2 }}>
+            {(["sourceLanguage", "targetLanguage"] as const).map((name) => (
+              <Grid key={name} sx={{ flex: 1, minWidth: 0 }}>
+                <Controller
+                  name={name}
+                  control={control}
+                  render={({ field }) => (
+                    <FormControl fullWidth required>
+                      <InputLabel id={`${name}-label`}>
+                        {t(`fields.${name}`)}
+                      </InputLabel>
+                      <FormSelect
+                        {...field}
+                        labelId={`${name}-label`}
+                        id={name}
+                        label={t(`fields.${name}`)}
+                        required
+                      >
+                        {Array.from(
+                          new Set([
+                            ...LESSON_LANGUAGES,
+                            ...(field.value ? [field.value] : []),
+                          ])
+                        ).map((language) => (
+                          <FormMenuItem key={language} value={language}>
+                            {t(`languages.${language}`, {
+                              defaultValue: language,
+                            })}
+                          </FormMenuItem>
+                        ))}
+                      </FormSelect>
+                    </FormControl>
+                  )}
+                />
+              </Grid>
+            ))}
+          </Grid>
+        )}
         {(!sectionIdFromUrl || isEditMode) && hasSection ? (
           <Grid item>
             <Controller

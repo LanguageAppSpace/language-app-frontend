@@ -19,6 +19,9 @@ export interface PhrasePair {
 }
 
 export interface NewLesson {
+  isLanguageLesson: boolean;
+  sourceLanguage: string;
+  targetLanguage: string;
   section: number | null;
   title: string;
   description: string;
