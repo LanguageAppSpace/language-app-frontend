@@ -166,6 +166,9 @@ const CreateEditLesson = () => {
       );
     }
   };
+  const handleCancel = () => {
+    navigate(-1);
+  };
 
   if (isLoading) return <div>Loading...</div>;
 
@@ -217,6 +220,7 @@ const CreateEditLesson = () => {
           section: lesson?.section ?? sectionId ?? null,
         }}
         onSubmit={onSubmit}
+        onCancel={handleCancel}
       />
     </StyledCreateLessonContainer>
   );
@@ -259,6 +263,20 @@ export const ButtonCreateLesson = styled(Button)(({ theme }) => ({
   width: "auto",
   "&:hover": {
     backgroundColor: alpha(theme.palette.secondary.main, 1),
+  },
+}));
+
+export const ButtonCancelLesson = styled(Button)(({ theme }) => ({
+  borderRadius: "16px",
+  padding: "12px 18px",
+  color: theme.palette.text.primary,
+  borderColor: theme.palette.text.primary,
+  fontSize: "13px",
+  width: "auto",
+
+  "&:hover": {
+    borderColor: theme.palette.text.primary,
+    backgroundColor: alpha(theme.palette.text.primary, 0.08),
   },
 }));
 
