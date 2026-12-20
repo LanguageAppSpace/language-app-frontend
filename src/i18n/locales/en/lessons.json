@@ -22,11 +22,23 @@
     "practiceFailed": "Practice failed answers"
   },
   "fields": {
+    "isLanguageLesson": "Language lesson",
+    "sourceLanguage": "Source language (phrase)",
+    "targetLanguage": "Target language (translation)",
     "title": "Title",
     "description": "Description",
     "section": "Section",
     "phrase": "Phrase",
     "translation": "Translation"
+  },
+  "languages": {
+    "pl": "Polish",
+    "en": "English",
+    "de": "German",
+    "es": "Spanish",
+    "fr": "French",
+    "it": "Italian",
+    "pt": "Portuguese"
   },
   "modes": {
     "browse": {
